@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://davidfrz.github.io/sitemap.xml

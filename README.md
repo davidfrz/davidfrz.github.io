@@ -6,7 +6,7 @@ Website: https://davidfrz.github.io/
 
 ## Edit the website
 
-- `index.html`: biography, publications, and profile links.
+- `index.html`: biography, publications, competition results, and profile links.
 - `script.js`: English and Chinese translations, language switch, and color theme.
 - `styles.css`: responsive layouts and light/dark color tokens.
 - `publications.bib`: bibliography for all five listed papers, with acceptance notes where final proceedings details are not available.

@@ -12,7 +12,7 @@
       minicpmTrack: 'llama.cpp-omni track · Team jsy', minicpmResult: '3rd place',
       taacName: 'Tencent Advertising Algorithm Competition (TAAC)', taacResult: '16th place',
       kuaishouName: 'Kuaishou LLM-Rec Challenge', kuaishouResult: '27th place',
-      footer: 'Runze Fan · Chongqing University', updated: 'Updated November 2026'
+      footer: 'Runze Fan · Chongqing University', updated: 'Updated December 2026'
     },
     zh: {
       skip: '跳转到正文', navAbout: '关于', navPublications: '论文', navCompetitions: '竞赛',
@@ -25,7 +25,7 @@
       minicpmTrack: 'llama.cpp-omni 子赛道 · jsy 队', minicpmResult: '第 3 名',
       taacName: '腾讯广告算法大赛（TAAC）', taacResult: '第 16 名',
       kuaishouName: '快手探索者 LLM-Rec 挑战赛', kuaishouResult: '第 27 名',
-      footer: '范润泽 · 重庆大学', updated: '更新于 2026 年 11 月'
+      footer: '范润泽 · 重庆大学', updated: '更新于 2026 年 12 月'
     }
   };
   const languageButton = document.getElementById('language-toggle');

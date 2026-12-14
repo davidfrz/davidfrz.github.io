@@ -91,6 +91,12 @@ pre { background: var(--subtle); padding: 16px; border-radius: 5px; white-space:
 .competition dd { margin: 0; font-size: 14px; font-weight: 650; color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
 footer { border-top: 1px solid var(--line); padding: 22px 0 32px; display: flex; flex-wrap: wrap; gap: 4px 20px; justify-content: space-between; color: var(--muted); font-size: 11px; }
 footer p { margin: 0; }
+.footer-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+.visitor-stats { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); line-height: 1.7; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.visitor-stats[hidden] { display: none; }
+.visitor-icon { flex: none; opacity: .75; }
+.visitor-stats strong { color: var(--text); font-weight: 600; }
+.visitor-dot { opacity: .5; }
 @media (max-width: 1140px) { .site-header { margin: 0 30px; } .page-layout { padding-left: 36px; padding-right: 36px; column-gap: 42px; grid-template-columns: 208px minmax(0, 1fr); } }
 @media (max-width: 767px) {
   .site-header { margin: 0 22px; padding: 16px 0 12px; min-height: 66px; display: grid; grid-template-columns: 1fr auto; gap: 10px 18px; }

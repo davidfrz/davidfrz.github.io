@@ -12,6 +12,7 @@
       minicpmTrack: 'llama.cpp-omni track · Team jsy', minicpmResult: '3rd place',
       taacName: 'Tencent Advertising Algorithm Competition (TAAC)', taacResult: '16th place',
       kuaishouName: 'Kuaishou LLM-Rec Challenge', kuaishouResult: '27th place',
+      visitorsLabel: 'Visitors', viewsLabel: 'Views',
       footer: 'Runze Fan · Chongqing University', updated: 'Updated December 2026'
     },
     zh: {
@@ -25,6 +26,7 @@
       minicpmTrack: 'llama.cpp-omni 子赛道 · jsy 队', minicpmResult: '第 3 名',
       taacName: '腾讯广告算法大赛（TAAC）', taacResult: '第 16 名',
       kuaishouName: '快手探索者 LLM-Rec 挑战赛', kuaishouResult: '第 27 名',
+      visitorsLabel: '访客', viewsLabel: '浏览',
       footer: '范润泽 · 重庆大学', updated: '更新于 2026 年 12 月'
     }
   };
@@ -58,4 +60,33 @@
   languageButton.addEventListener('click', () => { language = language === 'en' ? 'zh' : 'en'; setLanguage(); });
   themeButton.addEventListener('click', () => { theme = ({ auto: 'light', light: 'dark', dark: 'auto' })[theme]; savePreference('theme', theme); setTheme(); });
   setLanguage();
+
+  // Optional visitor counter (unique visitors + page views). The chip stays hidden
+  // if the counting service is unreachable, so the page never shows a broken value.
+  const visitorStats = document.getElementById('visitor-stats');
+  async function loadVisitorStats() {
+    if (!visitorStats) return;
+    const counterBase = 'https://abacus.jasoncameron.dev';
+    const namespace = 'davidfrz-homepage';
+    try {
+      const seen = readPreference('visitor-seen');
+      const visitorsRequest = seen
+        ? fetch(`${counterBase}/get/${namespace}/visitors`)
+        : fetch(`${counterBase}/hit/${namespace}/visitors`);
+      const [visitorsResponse, viewsResponse] = await Promise.all([
+        visitorsRequest,
+        fetch(`${counterBase}/hit/${namespace}/views`)
+      ]);
+      if (!visitorsResponse.ok || !viewsResponse.ok) return;
+      const visitors = (await visitorsResponse.json()).value;
+      const views = (await viewsResponse.json()).value;
+      if (!seen) savePreference('visitor-seen', '1');
+      document.getElementById('visitor-count').textContent = Number(visitors).toLocaleString('en-US');
+      document.getElementById('view-count').textContent = Number(views).toLocaleString('en-US');
+      visitorStats.hidden = false;
+    } catch {
+      /* Counter is a progressive enhancement; leave it hidden on failure. */
+    }
+  }
+  loadVisitorStats();
 })();
